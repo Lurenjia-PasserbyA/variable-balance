@@ -150,6 +150,8 @@ export class GameScene {
   private touchMove = { x: 0, y: 0 };
   private touchLookId: number | null = null;
   private touchLast = { x: 0, y: 0 };
+  private touchStart = { x: 0, y: 0 };
+  private touchMoved = false;
   private dragging = false;
   private dragDistance = 0;
   private lastMouse = { x: 0, y: 0 };
@@ -241,7 +243,7 @@ export class GameScene {
   applySettings(settings: Settings): void {
     const wasAux = this.settings.auxiliary;
     this.settings = { ...settings };
-    this.camera.fov = settings.fov;
+    this.camera.fov = this.fovForAspect(this.camera.aspect);
     this.camera.updateProjectionMatrix();
     this.applyRenderSettings();
     if (settings.auxiliary && !wasAux && this.inputEnabled) {
@@ -412,7 +414,11 @@ export class GameScene {
     if (!this.inputEnabled) return;
     if (this.pointerLocked) return;
     const rect = this.renderer.domElement.getBoundingClientRect();
+    this.lastPointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    this.lastPointerNdc.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
     if (e.pointerType === 'touch') {
+      this.touchStart = { x: e.clientX, y: e.clientY };
+      this.touchMoved = false;
       if (e.clientX > rect.left + rect.width * 0.42) {
         this.touchLookId = e.pointerId;
         this.touchLast = { x: e.clientX, y: e.clientY };
@@ -434,6 +440,7 @@ export class GameScene {
     this.lastPointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     this.lastPointerNdc.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
     if (e.pointerType === 'touch') {
+      if (Math.abs(e.clientX - this.touchStart.x) + Math.abs(e.clientY - this.touchStart.y) > 16) this.touchMoved = true;
       if (this.touchLookId === e.pointerId && this.inputEnabled) {
         const dx = e.clientX - this.touchLast.x;
         const dy = e.clientY - this.touchLast.y;
@@ -459,6 +466,12 @@ export class GameScene {
   private onPointerUp = (e: PointerEvent): void => {
     if (e.pointerType === 'touch') {
       if (this.touchLookId === e.pointerId) this.touchLookId = null;
+      if (this.inputEnabled && !this.touchMoved) {
+        // A tap without dragging interacts with whatever is under the finger.
+        this.updateRaycast(true);
+        this.interact();
+      }
+      this.touchMoved = false;
       return;
     }
     if (!this.dragging) return;
@@ -656,8 +669,8 @@ export class GameScene {
 
   // ---------------- raycast & interaction ----------------
 
-  private updateRaycast(): void {
-    const ndc = this.settings.auxiliary && !this.isTouch ? this.lastPointerNdc : { x: 0, y: 0 };
+  private updateRaycast(usePointer = false): void {
+    const ndc = usePointer || (this.settings.auxiliary && !this.isTouch) ? this.lastPointerNdc : { x: 0, y: 0 };
     this.raycaster.setFromCamera(new THREE.Vector2(ndc.x, ndc.y), this.camera);
     this.raycaster.far = 50;
     const meshes = this.targets.map((t) => t.hitbox);
@@ -1670,7 +1683,17 @@ export class GameScene {
     const h = Math.max(1, this.container.clientHeight);
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
+    this.camera.fov = this.fovForAspect(this.camera.aspect);
     this.camera.updateProjectionMatrix();
+  }
+
+  /** Keep a usable horizontal view on portrait phones without changing landscape FOV. */
+  private fovForAspect(aspect: number): number {
+    const base = this.settings.fov;
+    if (aspect >= 1.15) return base;
+    const half = (base * Math.PI) / 360;
+    const portrait = (2 * Math.atan((Math.tan(half) * 1.15) / Math.max(aspect, 0.45)) * 180) / Math.PI;
+    return Math.min(102, Math.max(base, portrait));
   }
 
   private disposeGroup(group: THREE.Group): void {
