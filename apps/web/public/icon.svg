@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22c7b3"/>
+      <stop offset="1" stop-color="#0f8f9a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="206" fill="#fff7e6" opacity="0.14"/>
+  <rect x="126" y="376" width="260" height="38" rx="19" fill="#23324a"/>
+  <rect x="240" y="152" width="32" height="236" rx="16" fill="#fff7e6"/>
+  <circle cx="256" cy="152" r="34" fill="#ffc83d" stroke="#23324a" stroke-width="12"/>
+  <g transform="rotate(8 256 152)">
+    <rect x="88" y="140" width="336" height="26" rx="13" fill="#ffc83d" stroke="#23324a" stroke-width="10"/>
+    <path d="M108 160 L156 248 M168 160 L120 248" stroke="#23324a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M344 160 L392 248 M404 160 L356 248" stroke="#23324a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M96 252 Q136 322 176 252 Z" fill="#fff7e6" stroke="#23324a" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M336 252 Q376 322 416 252 Z" fill="#fff7e6" stroke="#23324a" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(128 214) rotate(-7)">
+    <rect width="70" height="70" rx="16" fill="#7c5cff" stroke="#23324a" stroke-width="10"/>
+    <text x="35" y="50" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="42" fill="#fff7e6">x</text>
+  </g>
+  <g transform="translate(324 218) rotate(7)">
+    <rect width="64" height="64" rx="18" fill="#ff6b6b" stroke="#23324a" stroke-width="10"/>
+    <text x="32" y="45" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="32" fill="#fff7e6">=</text>
+  </g>
+  <path d="M392 96 l10 24 24 10 -24 10 -10 24 -10 -24 -24 -10 24 -10z" fill="#fff7e6"/>
+</svg>

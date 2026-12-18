@@ -1,0 +1,15 @@
+{
+  "name": "variable-balance",
+  "private": true,
+  "version": "0.2.0",
+  "description": "变量天平 · Variable Balance — 第一人称 3D 天平解谜游戏",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "pnpm --filter @vb/web dev",
+    "build": "pnpm --filter @vb/web build",
+    "preview": "pnpm --filter @vb/web preview",
+    "test": "pnpm --filter @vb/web test",
+    "build:wasm": "bash scripts/build-wasm.sh",
+    "cli": "cargo run -p vb-cli --"
+  }
+}

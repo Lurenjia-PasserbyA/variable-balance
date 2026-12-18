@@ -1,0 +1,371 @@
+{
+  "batch": "batch-01",
+  "levels": [
+    {
+      "id": "L01",
+      "chapter": "代数",
+      "chapterIndex": 0,
+      "title": "等量初识",
+      "story": "欢迎来到变量天平实验室！第一课很简单：让 2 kg 和 3 kg 与右边保持相等。",
+      "objective": "让左右托盘平衡。",
+      "par": 1,
+      "hints": [
+        "先看看左盘：2 kg + 3 kg = 5 kg。",
+        "从后方砝码架拿起 5 kg 砝码，放到右托盘。"
+      ],
+      "items": [
+        {"id": "w2", "kind": {"type": "weight", "mass": "2"}, "loc": "left"},
+        {"id": "w3", "kind": {"type": "weight", "mass": "3"}, "loc": "left"},
+        {"id": "w5", "kind": {"type": "weight", "mass": "5"}, "loc": "home"}
+      ],
+      "leftArm": "1",
+      "rightArm": "1",
+      "goal": {"type": "balanced"}
+    },
+    {
+      "id": "L02",
+      "chapter": "代数",
+      "chapterIndex": 0,
+      "title": "两边同减",
+      "story": "变量 x 就藏在托盘上。别急着猜它有多重——等式两边同时减去相同的数，等式仍然成立。",
+      "objective": "对两侧同时执行 −2 kg，把 x 单独留在一边。",
+      "par": 1,
+      "hints": [
+        "从右侧运算块车拿起 “− 2 kg” 运算块，瞄准中央运算台插槽按 E 放入。",
+        "瞄准中央运算台拉杆按 E，对两侧同步执行运算。",
+        "x + 2 − 2 = 5 − 2，所以左边只剩 x，右边剩 3 kg。"
+      ],
+      "items": [
+        {"id": "vx", "kind": {"type": "variable", "symbol": "x", "actual": "3"}, "loc": "left"},
+        {"id": "w2", "kind": {"type": "weight", "mass": "2"}, "loc": "left"},
+        {"id": "w5", "kind": {"type": "weight", "mass": "5"}, "loc": "right"},
+        {"id": "op_sub2", "kind": {"type": "op", "op": {"type": "sub", "value": "2"}}, "loc": "home"}
+      ],
+      "leftArm": "1",
+      "rightArm": "1",
+      "goal": {"type": "isolate_variable"}
+    },
+    {
+      "id": "L03",
+      "chapter": "代数",
+      "chapterIndex": 0,
+      "title": "两边同除",
+      "story": "两块一模一样的 x 砝码叠在左边，右边是 6 kg。如果有两个 x，怎样只留下一个？",
+      "objective": "对两侧同时执行 ÷2，把 x 单独留在一边。",
+      "par": 1,
+      "hints": [
+        "从运算块车拿起 “÷ 2” 运算块，插入中央运算台。",
+        "拉下拉杆，对两侧同步执行 ÷2。",
+        "2x ÷ 2 = 6 ÷ 2，左边剩一块 x，右边剩 3 kg。"
+      ],
+      "items": [
+        {"id": "vx1", "kind": {"type": "variable", "symbol": "x", "actual": "3"}, "loc": "left"},
+        {"id": "vx2", "kind": {"type": "variable", "symbol": "x", "actual": "3"}, "loc": "left"},
+        {"id": "w6", "kind": {"type": "weight", "mass": "6"}, "loc": "right"},
+        {"id": "op_div2", "kind": {"type": "op", "op": {"type": "div", "by": 2}}, "loc": "home"}
+      ],
+      "leftArm": "1",
+      "rightArm": "1",
+      "goal": {"type": "isolate_variable"}
+    },
+    {
+      "id": "L04",
+      "chapter": "代数",
+      "chapterIndex": 0,
+      "title": "两步化简",
+      "story": "2x + 1 = 7。一次运算还不够，想一想先扔掉哪一块，才能让两边都能被 2 整除？",
+      "objective": "先用 −1 kg，再用 ÷2，把 x 单独留在一边。",
+      "par": 2,
+      "hints": [
+        "先把 “− 1 kg” 放进中央运算台，拉杆对两侧同时执行。",
+        "这时左边是 2x，右边是 6 kg；再把 “÷ 2” 放进去执行。",
+        "2x + 1 − 1 = 7 − 1，得到 2x = 6；再 ÷2 得 x = 3。"
+      ],
+      "items": [
+        {"id": "vx1", "kind": {"type": "variable", "symbol": "x", "actual": "3"}, "loc": "left"},
+        {"id": "vx2", "kind": {"type": "variable", "symbol": "x", "actual": "3"}, "loc": "left"},
+        {"id": "w1", "kind": {"type": "weight", "mass": "1"}, "loc": "left"},
+        {"id": "w7", "kind": {"type": "weight", "mass": "7"}, "loc": "right"},
+        {"id": "op_sub1", "kind": {"type": "op", "op": {"type": "sub", "value": "1"}}, "loc": "home"},
+        {"id": "op_div2", "kind": {"type": "op", "op": {"type": "div", "by": 2}}, "loc": "home"}
+      ],
+      "leftArm": "1",
+      "rightArm": "1",
+      "goal": {"type": "isolate_variable"}
+    },
+    {
+      "id": "L05",
+      "chapter": "物理",
+      "chapterIndex": 1,
+      "title": "等臂杠杆",
+      "story": "物理区第一课：同样的 4 kg，放在不同的距离，压下去的力量完全不同。力矩 = 质量 × 力臂。",
+      "objective": "把右盘力臂调到 1.0 m，使力矩相等。",
+      "par": 1,
+      "hints": [
+        "左力矩：4 kg × 1.0 m = 4；右力矩：4 kg × 0.5 m = 2。",
+        "瞄准右盘的黄色力臂滑块，按 E 或滚动鼠标滚轮增加 0.5 m。"
+      ],
+      "items": [
+        {"id": "w4l", "kind": {"type": "weight", "mass": "4"}, "loc": "left"},
+        {"id": "w4r", "kind": {"type": "weight", "mass": "4"}, "loc": "right"}
+      ],
+      "leftArm": "1",
+      "rightArm": "0.5",
+      "goal": {"type": "balanced"}
+    },
+    {
+      "id": "L06",
+      "chapter": "物理",
+      "chapterIndex": 1,
+      "title": "半臂配重",
+      "story": "右盘 4 kg 在 2.0 m 处，左盘只有 2 kg，也在 2.0 m 处。这次不加砝码——只靠力臂。",
+      "objective": "把右盘力臂调到 1.0 m，让 2 kg × 2.0 = 4 kg × 1.0。",
+      "par": 2,
+      "hints": [
+        "左力矩：2 kg × 2.0 m = 4；右盘有 4 kg，需要力臂 1.0 m。",
+        "每次调整 0.5 m：右臂从 2.0 → 1.5 → 1.0，共两次。"
+      ],
+      "items": [
+        {"id": "w2l", "kind": {"type": "weight", "mass": "2"}, "loc": "left"},
+        {"id": "w4r", "kind": {"type": "weight", "mass": "4"}, "loc": "right"}
+      ],
+      "leftArm": "2",
+      "rightArm": "2",
+      "goal": {"type": "balanced"}
+    },
+    {
+      "id": "L07",
+      "chapter": "物理",
+      "chapterIndex": 1,
+      "title": "称未知量",
+      "story": "变量 x 不知道有多重，但它的位置在 2.0 m。用右盘的已知砝码，把它的质量“称”出来。",
+      "objective": "让天平平衡，显影左盘变量 x。",
+      "par": 1,
+      "hints": [
+        "左力矩 = x × 2.0；右盘现在只有 1 kg × 1.0 = 1。",
+        "把 2 kg 砝码放到右托盘，右力矩变成 3，于是 x × 2.0 = 3。"
+      ],
+      "items": [
+        {"id": "vx", "kind": {"type": "variable", "symbol": "x", "actual": "1.5"}, "loc": "left"},
+        {"id": "w1r", "kind": {"type": "weight", "mass": "1"}, "loc": "right"},
+        {"id": "w2", "kind": {"type": "weight", "mass": "2"}, "loc": "home"}
+      ],
+      "leftArm": "2",
+      "rightArm": "1",
+      "goal": {"type": "balanced"}
+    },
+    {
+      "id": "L08",
+      "chapter": "物理",
+      "chapterIndex": 1,
+      "title": "多砝码",
+      "story": "右盘 9 kg 在 1.0 m 处，左盘变量在 2.0 m 处。要让左盘达到 9 的力矩，还得再加一点重量。",
+      "objective": "让天平平衡，显影变量 x。",
+      "par": 1,
+      "hints": [
+        "右力矩 = 9 kg × 1.0 m = 9。",
+        "把 2 kg 砝码放到左托盘，左力矩 = (x + 2) × 2.0 = 9，x = 2.5。"
+      ],
+      "items": [
+        {"id": "vx", "kind": {"type": "variable", "symbol": "x", "actual": "2.5"}, "loc": "left"},
+        {"id": "w9r", "kind": {"type": "weight", "mass": "9"}, "loc": "right"},
+        {"id": "w2", "kind": {"type": "weight", "mass": "2"}, "loc": "home"}
+      ],
+      "leftArm": "2",
+      "rightArm": "1",
+      "goal": {"type": "balanced"}
+    },
+    {
+      "id": "L09",
+      "chapter": "计算机",
+      "chapterIndex": 2,
+      "title": "与门",
+      "story": "计算机区欢迎你！逻辑门也是天平上的砝码：AND 只有在 A 和 B 都为 1 时才输出 2 kg。",
+      "objective": "打开开关使 A = B = 1，让右盘获得 AND 的 2 kg 加成。",
+      "par": 2,
+      "hints": [
+        "左盘 6 kg，右盘 4 kg + AND 门。AND 门现在输出 0 kg。",
+        "在中央运算台把开关 A 和 B 分别按 E 打开，右盘变为 4 + 2 = 6。"
+      ],
+      "items": [
+        {"id": "w6l", "kind": {"type": "weight", "mass": "6"}, "loc": "left"},
+        {"id": "w4r", "kind": {"type": "weight", "mass": "4"}, "loc": "right"},
+        {"id": "gate_and", "kind": {"type": "gate", "gate_type": "and", "bonus": "2", "a": false, "b": false}, "loc": "right"}
+      ],
+      "leftArm": "1",
+      "rightArm": "1",
+      "goal": {"type": "balanced"}
+    },
+    {
+      "id": "L10",
+      "chapter": "计算机",
+      "chapterIndex": 2,
+      "title": "二进制",
+      "story": "每位砝码只能选 0 或 1 次：1、2、4、8。把 13 拆成二进制，交给右盘。",
+      "objective": "在右盘用 1 / 2 / 4 / 8 kg 砝码组合出 13 kg。",
+      "par": 3,
+      "hints": [
+        "13 = 8 + 4 + 1，二进制是 1101。",
+        "把 8 kg、4 kg、1 kg 三个砝码依次放到右托盘。"
+      ],
+      "items": [
+        {"id": "w13l", "kind": {"type": "weight", "mass": "13"}, "loc": "left"},
+        {"id": "b1", "kind": {"type": "weight", "mass": "1"}, "loc": "home"},
+        {"id": "b2", "kind": {"type": "weight", "mass": "2"}, "loc": "home"},
+        {"id": "b4", "kind": {"type": "weight", "mass": "4"}, "loc": "home"},
+        {"id": "b8", "kind": {"type": "weight", "mass": "8"}, "loc": "home"}
+      ],
+      "leftArm": "1",
+      "rightArm": "1",
+      "goal": {"type": "balanced"}
+    },
+    {
+      "id": "L11",
+      "chapter": "计算机",
+      "chapterIndex": 2,
+      "title": "条件循环",
+      "story": "程序块会一遍遍问同一个问题：“左盘更重吗？”如果是，就给右盘加 1 kg。",
+      "objective": "运行程序（重复 3 次），让 5 kg 与 2 kg 平衡。",
+      "par": 1,
+      "hints": [
+        "右盘初始 2 kg，每次左重时加 1 kg：2 → 3 → 4 → 5。",
+        "瞄准中央运算台旁的橙色 RUN 拉杆，按 E 运行程序。"
+      ],
+      "items": [
+        {"id": "w5l", "kind": {"type": "weight", "mass": "5"}, "loc": "left"},
+        {"id": "w2r", "kind": {"type": "weight", "mass": "2"}, "loc": "right"}
+      ],
+      "leftArm": "1",
+      "rightArm": "1",
+      "goal": {"type": "balanced"},
+      "program": {
+        "repeat": 3,
+        "addMass": "1",
+        "text": "重复 3 次：若左重，右盘 +1 kg"
+      }
+    },
+    {
+      "id": "L12",
+      "chapter": "计算机",
+      "chapterIndex": 2,
+      "title": "分治查找",
+      "story": "八个看起来一样的变量块里，有一个更重。天平只能用两次——先把问题砍成三份。",
+      "objective": "用最多 2 次称量找出偏重块并提交答案。",
+      "par": 3,
+      "kind": "find_heavy",
+      "hints": [
+        "第一次：取 3 个对 3 个（例如 A B C vs D E F）。",
+        "哪边更重，偏重块就在那 3 个里；如果平衡，就在剩下 2 个里。",
+        "第二次：从可疑的 3 个中取 1 个对 1 个；若平衡，第三个就是答案。"
+      ],
+      "items": [
+        {"id": "block_a", "kind": {"type": "weigh_block", "index": 0, "actual": "1"}, "loc": "weigh"},
+        {"id": "block_b", "kind": {"type": "weigh_block", "index": 1, "actual": "1"}, "loc": "weigh"},
+        {"id": "block_c", "kind": {"type": "weigh_block", "index": 2, "actual": "1"}, "loc": "weigh"},
+        {"id": "block_d", "kind": {"type": "weigh_block", "index": 3, "actual": "1"}, "loc": "weigh"},
+        {"id": "block_e", "kind": {"type": "weigh_block", "index": 4, "actual": "1"}, "loc": "weigh"},
+        {"id": "block_f", "kind": {"type": "weigh_block", "index": 5, "actual": "2"}, "loc": "weigh"},
+        {"id": "block_g", "kind": {"type": "weigh_block", "index": 6, "actual": "1"}, "loc": "weigh"},
+        {"id": "block_h", "kind": {"type": "weigh_block", "index": 7, "actual": "1"}, "loc": "weigh"}
+      ],
+      "leftArm": "1",
+      "rightArm": "1",
+      "goal": {"type": "balanced"},
+      "weigh": {
+        "blocks": 8,
+        "heavy": 5
+      }
+    },
+    {
+      "id": "L13",
+      "chapter": "融合",
+      "chapterIndex": 3,
+      "title": "力矩方程",
+      "story": "融合区第一关：变量、力臂和砝码，一起写进同一个力矩方程。",
+      "objective": "让天平平衡，显影变量 x。",
+      "par": 1,
+      "hints": [
+        "左力矩 = x × 2.0；右盘现有 3 kg × 1.0 = 3。",
+        "把 2 kg 砝码放到右托盘：右力矩 = 5，x = 2.5。"
+      ],
+      "items": [
+        {"id": "vx", "kind": {"type": "variable", "symbol": "x", "actual": "2.5"}, "loc": "left"},
+        {"id": "w3r", "kind": {"type": "weight", "mass": "3"}, "loc": "right"},
+        {"id": "w2", "kind": {"type": "weight", "mass": "2"}, "loc": "home"}
+      ],
+      "leftArm": "2",
+      "rightArm": "1",
+      "goal": {"type": "balanced"}
+    },
+    {
+      "id": "L14",
+      "chapter": "融合",
+      "chapterIndex": 3,
+      "title": "程序校准",
+      "story": "程序每轮只往右盘加 1 kg，但力臂不同，它修正的是力矩。算一算要重复几次。",
+      "objective": "运行程序（重复 4 次），让左盘 3 kg × 2.0 与右盘平衡。",
+      "par": 1,
+      "hints": [
+        "左力矩 = 3 kg × 2.0 m = 6；右盘初始 2 kg × 1.0 m = 2。",
+        "每轮右盘加 1 kg（力臂 1.0 m），力矩 +1；重复 4 次后右力矩 2 → 6。"
+      ],
+      "items": [
+        {"id": "w3l", "kind": {"type": "weight", "mass": "3"}, "loc": "left"},
+        {"id": "w2r", "kind": {"type": "weight", "mass": "2"}, "loc": "right"}
+      ],
+      "leftArm": "2",
+      "rightArm": "1",
+      "goal": {"type": "balanced"},
+      "program": {
+        "repeat": 4,
+        "addMass": "1",
+        "text": "重复 4 次：若左重，右盘 +1 kg"
+      }
+    },
+    {
+      "id": "L15",
+      "chapter": "融合",
+      "chapterIndex": 3,
+      "title": "逻辑联锁",
+      "story": "x 被锁在逻辑门后面：只有 A、B 同时为 1，右边的数字才凑齐。",
+      "objective": "打开 A、B，使左右平衡并显影 x。",
+      "par": 2,
+      "hints": [
+        "左边是 x + 2 kg；右边是 6 kg + AND 门（最多 +2 kg）。",
+        "打开 A、B，让右盘变为 6 + 2 = 8 kg；于是 x + 2 = 8。",
+        "平衡后 x = 6。"
+      ],
+      "items": [
+        {"id": "vx", "kind": {"type": "variable", "symbol": "x", "actual": "6"}, "loc": "left"},
+        {"id": "w2l", "kind": {"type": "weight", "mass": "2"}, "loc": "left"},
+        {"id": "w6r", "kind": {"type": "weight", "mass": "6"}, "loc": "right"},
+        {"id": "gate_and", "kind": {"type": "gate", "gate_type": "and", "bonus": "2", "a": false, "b": false}, "loc": "right"}
+      ],
+      "leftArm": "1",
+      "rightArm": "1",
+      "goal": {"type": "balanced"}
+    },
+    {
+      "id": "L16",
+      "chapter": "融合",
+      "chapterIndex": 3,
+      "title": "终章 · 校准",
+      "story": "毕业校准：力臂、逻辑门和变量必须同时到位。别漏掉任何一项。",
+      "objective": "把右盘力臂调到 1.0 m，并打开 A、B，使天平平衡并显影 x。",
+      "par": 4,
+      "hints": [
+        "左力矩 = x × 2.0；右盘是 (4 kg + AND 的 1 kg) × 右臂。",
+        "先把右臂从 2.0 调到 1.0（两次），再打开 A 和 B。",
+        "右力矩 = (4 + 1) × 1.0 = 5，所以 x × 2.0 = 5，x = 2.5。"
+      ],
+      "items": [
+        {"id": "vx", "kind": {"type": "variable", "symbol": "x", "actual": "2.5"}, "loc": "left"},
+        {"id": "w4r", "kind": {"type": "weight", "mass": "4"}, "loc": "right"},
+        {"id": "gate_and", "kind": {"type": "gate", "gate_type": "and", "bonus": "1", "a": false, "b": false}, "loc": "right"}
+      ],
+      "leftArm": "2",
+      "rightArm": "2",
+      "goal": {"type": "balanced"}
+    }
+  ]
+}

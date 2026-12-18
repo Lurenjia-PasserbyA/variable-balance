@@ -1,0 +1,20 @@
+{
+  "name": "变量天平 · Variable Balance",
+  "short_name": "变量天平",
+  "description": "第一人称 3D 实验室：把变量、砝码和机关放到天平两侧，融合代数、物理与计算机的解谜游戏。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff7e6",
+  "theme_color": "#19b8a6",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
